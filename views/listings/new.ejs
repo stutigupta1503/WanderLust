@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wander Lust</title>
+</head>
+<body>
+    <h3>Create new Listing</h3>
+    <form method="POST" action="/listings">
+        <label for="listing[title]">Enter Title : </label>
+        <input type="text" name="listing[title]" placeholder="title here...">
+        <br>
+        <label for="listing[description]">Enter Description : </label>
+        <textarea name="listing[description]" placeholder="description here..."></textarea>
+        <br>
+        <label for="listing[image]">Enter Image URL : </label>
+        <input type="text" name="listing[image]" placeholder="url / link here...">
+        <br>
+        <label for="listing[price]">Enter Price : </label>
+        <input type="number" name="listing[price]" placeholder="00">
+        <br>
+        <label for="listing[location]">Enter Location : </label>
+        <input type="text" name="listing[location]" placeholder="location here...">
+        <br>
+        <label for="listing[country]">Enter Country : </label>
+        <input type="text" name="listing[country]" placeholder="Country here...">
+        <br>
+        <button>Create</button>
+    </form>
+</body>
+</html>
