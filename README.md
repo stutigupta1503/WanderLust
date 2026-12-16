@@ -2,13 +2,11 @@
 
 A lightweight, simplified replica of **Airbnb** built with **Node.js**, **Express**, **MongoDB**, and **EJS**. This project focuses on core full-stack web development fundamentals—allowing users to browse stays, view property details, and manage listings without the complexity of booking engines or payment gateways.
 
-## 📸 Preview
-
 ### All Listings
-![All Listings](preview/All-Listings.png)
+![All Listings](./preview/All-Listings.png)
 
 ### Show Listing
-![Show Listing](preview/Show-Listing.png)
+![Show Listing](./preview/Show-Listing.png)
 
 ## Features
 
