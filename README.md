@@ -5,10 +5,10 @@ A lightweight, simplified replica of **Airbnb** built with **Node.js**, **Expres
 ## 📸 Preview
 
 ### All Listings
-![All Listings](./preview/All-Listings.png)
+![All Listings](preview/All-Listings.png)
 
 ### Show Listing
-![Show Listing](./preview/Show-Listing.png)
+![Show Listing](preview/Show-Listing.png)
 
 ## Features
 
