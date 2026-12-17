@@ -1,20 +1,27 @@
+if (process.env.NODE_ENV != "production") {
+  require("dotenv").config();
+}
+
 const express = require('express');
 const mongoose = require('mongoose');
 const app = express();
 const Listing = require('./models/listing.js')
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
 const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
+const dbUrl = process.env.ATLASDB_URL;
+const port = process.env.PORT || 8080;
 
-main().then(() => {
-    console.log("Connected to DB");
-}).catch((err) => {
+main()
+  .then(() => {
+    console.log("connected to DB");
+  })
+  .catch((err) => {
     console.log(err);
-})
+  });
 
 async function main() {
-    await mongoose.connect(MONGO_URL);
+  await mongoose.connect(dbUrl);
 }
 
 app.set("view engine", "ejs");
@@ -74,20 +81,6 @@ app.delete("/listings/:id", async (req, res) => {
     res.redirect("/listings");
 })
 
-// app.get("/testListing", async (req, res) => {
-//     const sampleListing = new Listing({
-//         title: "My new Villa",
-//         description: "By the Beach",
-//         price: 2500,
-//         location: "Goa",
-//         country: "India"
-//     })
-//     await sampleListing.save();
-//     res.send("Success!");
-// })
-
-app.listen(8080, () => {
-    console.log("Server is listening to port 8080");
-})
-
-// https://media.istockphoto.com/id/2283213133/photo/sunset-time-view-of-taj-mahal-palace-hotel-and-gateway-of-india-mumbai-india.jpg?s=1024x1024&w=is&k=20&c=loxlvVVwrXRLGo7Rn4GRM02rmAtXLiJKTyNtGAeSM-g=
+app.listen(port, () => {
+  console.log(`server is listening to port ${port}`);
+});
