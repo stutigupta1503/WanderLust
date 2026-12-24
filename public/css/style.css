@@ -1,3 +1,4 @@
+
 body {
     font-family: "Plus Jakarta Sans", sans-serif !important;
     display: flex;
@@ -9,7 +10,7 @@ body {
 }
 
 /* Navbar */
-.navbar {
+ .navbar {
     height: 5rem;
     background-color: white;
 }
@@ -19,10 +20,10 @@ body {
 }
 .nav-link {
     color: #222222 !important;
-}
+} 
 
 /* Footer */
-.f-info {
+ .f-info {
     height: 8rem;
     background-color: #ebebeb;
     display: flex;
@@ -49,11 +50,11 @@ body {
 }
 .f-info-links a:hover {
     text-decoration: underline;
-}
+} 
 
 /* Cards */
-.card {
-    border: none;
+ .card {
+    border: none !important;
     margin-bottom: 2rem;
 }
 .card-img-top {
@@ -81,11 +82,11 @@ body {
 /* New Page , Edit Page*/
 .add-btn, .edit-btn {
     background-color:#fe424d !important;
-    border: none;
+    border: none !important;
 }
 
 /* Show Page */
-.show-img {
+ .show-img {
     height: 50vh;
 }
 .show-card {
