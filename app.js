@@ -1,7 +1,6 @@
 if (process.env.NODE_ENV != "production") {
   require("dotenv").config();
 }
-
 const express = require('express');
 const mongoose = require('mongoose');
 const app = express();
@@ -11,6 +10,8 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const dbUrl = process.env.ATLASDB_URL;
 const port = process.env.PORT || 8080;
+const wrapAsync = require("./utils/wrapAsync.js");
+const ExpressError = require("./utils/ExpressError.js");
 
 main()
   .then(() => {
@@ -47,6 +48,9 @@ app.get("/listings/new", (req, res) => {
 })
 app.post("/listings", async (req, res) => {
     let listing = req.body.listing;
+    if(!listing) {
+      throw new ExpressError(400, "Send valid data for listing!");
+    }
     let newListing = new Listing(listing);
     await newListing.save();
     res.redirect("/listings");
@@ -69,6 +73,9 @@ app.get("/listings/:id/edit", async (req, res) => {
 // Update Route
 app.put("/listings/:id", async (req, res) => {
     let {id} = req.params;
+    if(!req.body.listing) {
+      throw new ExpressError(400, "Send valid data for listing!");
+    }
     await Listing.findByIdAndUpdate(id, {...req.body.listing});
     res.redirect(`/listings/${id}`);
 })
@@ -79,6 +86,17 @@ app.delete("/listings/:id", async (req, res) => {
     let deletedListing = await Listing.findByIdAndDelete(id);
     console.log(deletedListing);
     res.redirect("/listings");
+})
+
+app.all("/{*splat}", (req, res, next) => {
+  next(new ExpressError(404, "Page not found!"));
+})
+
+// Error Handling Middleware
+app.use((err, req, res, next) => {
+  let {statusCode = 500, message ="Something went wrong!"} = err;
+  res.status(statusCode).render("error.ejs", {err});
+  // res.status(statusCode).send(message);
 })
 
 app.listen(port, () => {
