@@ -12,7 +12,7 @@ const dbUrl = process.env.ATLASDB_URL;
 const port = process.env.PORT || 8080;
 const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
-
+const listingSchema = require("./schema.js");
 main()
   .then(() => {
     console.log("connected to DB");
@@ -47,11 +47,12 @@ app.get("/listings/new", (req, res) => {
     res.render("listings/new.ejs");
 })
 app.post("/listings", async (req, res) => {
-    let listing = req.body.listing;
-    if(!listing) {
-      throw new ExpressError(400, "Send valid data for listing!");
+    let result = listingSchema.validate(req.body);
+    console.log(result);
+    if(result.error) {
+      throw new ExpressError(400, result.error);
     }
-    let newListing = new Listing(listing);
+    let newListing = new Listing(req.body.listing);
     await newListing.save();
     res.redirect("/listings");
 });
